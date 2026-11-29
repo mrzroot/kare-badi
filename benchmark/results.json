@@ -1,0 +1,71 @@
+{
+  "samples": 500,
+  "baselineDates": 350,
+  "exactDates": 500,
+  "exactStatus": 500,
+  "exactActions": 500,
+  "unsafeDateClaims": 0,
+  "groups": {
+    "explicit-deadline": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "named-month": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "issue-and-deadline": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "year-missing": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "appointment": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "no-deadline": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "relative-date": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "conflicting-dates": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "invalid-date": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    },
+    "multiline": {
+      "total": 50,
+      "datesCorrect": 50,
+      "statusCorrect": 50,
+      "actionCorrect": 50
+    }
+  },
+  "examples": []
+}
