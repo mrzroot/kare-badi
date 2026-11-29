@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <meta name="description" content="اقدام، مهلت و مدارک را از پیام و اطلاعیهٔ فارسی پیدا کن و یادآور بگیر.">
+  <title>کارِ بعدی | پیام‌ها به کارهای روشن</title>
+  <link rel="stylesheet" href="../style.css?v=3">
+  <script src="../core.js" defer></script>
+  <script src="../samples.js" defer></script>
+  <script src="../app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../"><span class="sign" aria-hidden="true">✓</span> کارِ بعدی</a>
+    <nav class="top-links" aria-label="پیوندهای پروژه">
+      <a class="source-link" href="../">معرفی پروژه</a>
+      <a class="source-link" href="https://github.com/mrzroot/kare-badi" rel="noopener">کد پروژه</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">بعدش باید <em>چه‌کار کنم؟</em></h1>
+      <p>پیامک یا اطلاعیه‌ات را وارد کن تا اقدام، مهلت و چیزهایی که باید همراهت باشد یک‌جا مشخص شوند.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-header">
+          <h2 id="input-title">متن یا عکس اطلاعیه</h2>
+          <button type="button" class="subtle" id="clear" hidden>پاک کردن</button>
+        </div>
+        <label class="sr-only" for="notice">متن پیام یا اطلاعیه</label>
+        <textarea id="notice" maxlength="14000" rows="7" spellcheck="false" placeholder="متن پیامک یا اطلاعیه را اینجا بچسبان…"></textarea>
+        <div class="input-buttons">
+          <button type="button" class="primary" id="analyze">ساخت کارت</button>
+          <label class="button" for="image">بارگذاری عکس</label>
+          <input id="image" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <div class="examples" aria-label="نمونه‌های ساختگی">
+          <span>یک نمونه را امتحان کن</span>
+          <button type="button" data-example="school">مدرسه</button>
+          <button type="button" data-example="visit">نوبت مراجعه</button>
+          <button type="button" data-example="office">اطلاعیهٔ اداری</button>
+        </div>
+        <div id="image-view" class="image-view" hidden>
+          <img id="source-image" alt="عکس بارگذاری‌شده برای خواندن متن">
+          <span id="image-highlight" hidden aria-hidden="true"></span>
+        </div>
+        <section id="evidence" class="evidence" aria-labelledby="evidence-title" hidden>
+          <h3 id="evidence-title">متن منبع</h3>
+          <div id="evidence-lines"></div>
+        </section>
+        <p class="privacy">پردازش عکس و متن در همین مرورگر انجام می‌شود.</p>
+      </section>
+
+      <section class="panel output" aria-labelledby="result-title">
+        <div class="panel-header"><h2 id="result-title">کارت کارِ بعدی</h2><button type="button" class="subtle" id="copy" hidden>کپی کارت</button></div>
+        <div id="empty" class="empty">
+          <span aria-hidden="true">✓</span>
+          <p>برای دیدن کارت، متنی وارد کن یا یکی از نمونه‌ها را انتخاب کن.</p>
+        </div>
+        <div id="result" hidden>
+          <div class="task">
+            <span>اقدام</span>
+            <p id="action"></p>
+            <button type="button" class="evidence-button" id="action-source" hidden>نمایش در متن</button>
+          </div>
+          <div class="fields">
+            <div><h3 id="date-label">مهلت یا نوبت</h3><p id="due"></p><button type="button" class="evidence-button" id="date-source" hidden>نمایش در متن</button></div>
+            <div><h3>مدارک و وسایل</h3><p id="supplies"></p><button type="button" class="evidence-button" id="supplies-source" hidden>نمایش در متن</button></div>
+            <div><h3>محل مراجعه</h3><p id="location"></p><button type="button" class="evidence-button" id="location-source" hidden>نمایش در متن</button></div>
+          </div>
+          <div id="date-choice" hidden>
+            <label for="choose-date">تاریخ درست را از روی منبع انتخاب کن</label>
+            <select id="choose-date"></select>
+          </div>
+          <div class="calendar" id="calendar" hidden>
+            <div id="year-choice" hidden><label for="year">سال شمسی را تأیید کن</label><input id="year" inputmode="numeric" maxlength="4" placeholder="مثلاً ۱۴۰۵"></div>
+            <label class="check"><input type="checkbox" id="day-alert" checked> یادآوری یک روز قبل</label>
+            <button type="button" class="primary" id="calendar-button">گرفتن فایل تقویم</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

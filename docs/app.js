@@ -8,11 +8,6 @@
   const imageInput = get('image');
   const photo = get('source-image');
   const highlight = get('image-highlight');
-  const sampleNotices = {
-    school: 'اطلاعیهٔ مدرسه نمونه\nاقدام: مدارک ثبت‌نام را تحویل دهید\nمهلت: ۱۸ آذر ۱۴۰۵\nمدارک لازم: کپی شناسنامه و دو قطعه عکس\nمحل تحویل: دفتر مدرسه',
-    visit: 'پیام مرکز خدمات نمونه\nلطفاً برای دریافت بسته مراجعه کنید.\nزمان مراجعه: ۱۴۰۵/۰۹/۲۱ ساعت ۱۰:۳۰\nنشانی: ساختمان نمونه، طبقه دوم',
-    office: 'تاریخ صدور: ۱۴۰۵/۰۹/۰۱\nکار: فرم درخواست را تکمیل کنید\nآخرین فرصت: ۲۵ آذر\nمدارک مورد نیاز: فرم تکمیل‌شده و تصویر کارت'
-  };
   let lastResult;
   let currentDate;
   let imageUrl;
@@ -202,13 +197,16 @@
     notice.focus();
   });
 
+  function openSample(key) {
+    if (!Object.hasOwn(KareBadiSamples, key)) return;
+    generation++;
+    forgetPhoto();
+    notice.value = KareBadiSamples[key];
+    analyze();
+  }
+
   document.querySelectorAll('[data-example]').forEach(button => {
-    button.addEventListener('click', () => {
-      generation++;
-      forgetPhoto();
-      notice.value = sampleNotices[button.dataset.example];
-      analyze();
-    });
+    button.addEventListener('click', () => openSample(button.dataset.example));
   });
 
   function cardText() {
@@ -248,4 +246,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     status.textContent = 'فایل تقویم آماده شد. آن را در برنامهٔ تقویم باز کن.';
   });
+  openSample(new URLSearchParams(location.search).get('sample'));
 })();

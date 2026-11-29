@@ -3,83 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f6f1">
-  <meta name="description" content="اقدام، مهلت و مدارک را از پیام و اطلاعیهٔ فارسی پیدا کن و یادآور بگیر.">
-  <title>کارِ بعدی | پیام‌ها به کارهای روشن</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="کارِ بعدی اقدام، مهلت شمسی و مدارک را از پیام فارسی پیدا می‌کند و جملهٔ منبع را کنار نتیجه نشان می‌دهد.">
+  <meta name="theme-color" content="#edf5ee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="کارِ بعدی | از پیام تا یادآور">
+  <meta property="og:description" content="از یک پیام فارسی، اقدام، مهلت، مدارک و یک یادآور تقویم بساز.">
+  <meta property="og:url" content="https://mrzroot.github.io/kare-badi/">
+  <link rel="canonical" href="https://mrzroot.github.io/kare-badi/">
+  <link rel="preload" href="https://mrzroot.github.io/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="intro.css">
+  <title>کارِ بعدی | از پیام تا یادآور</title>
   <script src="core.js" defer></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="samples.js" defer></script>
+  <script src="intro.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <a class="brand" href="./"><span class="sign" aria-hidden="true">✓</span> کارِ بعدی</a>
-    <a class="source-link" href="https://github.com/mrzroot/kare-badi" rel="noopener">کد پروژه</a>
+  <a class="skip" href="#main">رفتن به محتوا</a>
+  <header class="rail">
+    <a class="brand" href="#main" aria-label="کارِ بعدی، ابتدای صفحه">
+      <span class="brand-mark" aria-hidden="true"><i></i></span>
+      <span>کارِ بعدی</span>
+    </a>
+    <nav aria-label="بخش‌های معرفی" class="rail-nav">
+      <a href="#demo" aria-current="location">نمایش</a>
+      <a href="#how">روش کار</a>
+      <a href="#results">نتیجهٔ آزمون</a>
+      <a href="#questions">پرسش‌ها</a>
+    </nav>
+    <div class="rail-foot">
+      <a href="https://github.com/mrzroot/kare-badi" lang="en" dir="ltr">GitHub</a>
+      <a href="https://mrzroot.github.io/#work">پورتفولیو</a>
+      <button class="theme" type="button" id="theme" aria-label="تغییر پوسته" hidden><span id="theme-label">پوستهٔ تیره</span></button>
+    </div>
   </header>
-  <main>
-    <section class="hero" aria-labelledby="title">
-      <h1 id="title">بعدش باید <em>چه‌کار کنم؟</em></h1>
-      <p>پیامک یا اطلاعیه‌ات را وارد کن تا اقدام، مهلت و چیزهایی که باید همراهت باشد یک‌جا مشخص شوند.</p>
-    </section>
 
-    <div class="workspace">
-      <section class="panel" aria-labelledby="input-title">
-        <div class="panel-header">
-          <h2 id="input-title">متن یا عکس اطلاعیه</h2>
-          <button type="button" class="subtle" id="clear" hidden>پاک کردن</button>
+  <main id="main">
+    <div class="page">
+      <section class="hero" id="demo" aria-labelledby="title">
+        <div class="intro">
+          <h1 id="title">پیام را بخوان.<br><em>قدم بعدی را بردار.</em></h1>
+          <p>از یک پیامک یا اطلاعیه بفهم چه کاری داری، تا کی وقت داری و چه چیزهایی باید همراهت باشد. با یک لمس، جمله‌ای را که نتیجه از آن آمده ببین.</p>
+          <div class="actions">
+            <a class="button primary" href="app/">باز کردن ابزار</a>
+            <a class="button" href="#preview">امتحان نمونه</a>
+          </div>
+          <ul class="reassurance" aria-label="ویژگی‌های استفاده">
+            <li>تقویم شمسی</li>
+            <li>بدون ثبت‌نام</li>
+            <li>پردازش در مرورگر</li>
+          </ul>
         </div>
-        <label class="sr-only" for="notice">متن پیام یا اطلاعیه</label>
-        <textarea id="notice" maxlength="14000" rows="7" spellcheck="false" placeholder="متن پیامک یا اطلاعیه را اینجا بچسبان…"></textarea>
-        <div class="input-buttons">
-          <button type="button" class="primary" id="analyze">ساخت کارت</button>
-          <label class="button" for="image">بارگذاری عکس</label>
-          <input id="image" class="sr-only" type="file" accept="image/jpeg,image/png,image/webp">
-        </div>
-        <p id="status" class="status" role="status"></p>
-        <div class="examples" aria-label="نمونه‌های ساختگی">
-          <span>یک نمونه را امتحان کن</span>
-          <button type="button" data-example="school">مدرسه</button>
-          <button type="button" data-example="visit">نوبت مراجعه</button>
-          <button type="button" data-example="office">اطلاعیهٔ اداری</button>
-        </div>
-        <div id="image-view" class="image-view" hidden>
-          <img id="source-image" alt="عکس بارگذاری‌شده برای خواندن متن">
-          <span id="image-highlight" hidden aria-hidden="true"></span>
-        </div>
-        <section id="evidence" class="evidence" aria-labelledby="evidence-title" hidden>
-          <h3 id="evidence-title">متن منبع</h3>
-          <div id="evidence-lines"></div>
+
+        <section class="exhibit" id="preview" aria-label="نمایش تعاملی کارِ بعدی">
+          <div class="exhibit-header">
+            <h2>از اطلاعیه تا یادآور</h2>
+            <span class="sample-label"><i aria-hidden="true"></i> نمونهٔ ساختگی</span>
+          </div>
+          <div class="sample-buttons" role="group" aria-label="انتخاب اطلاعیهٔ نمونه">
+            <button type="button" data-sample="school" aria-pressed="true">مدرسه</button>
+            <button type="button" data-sample="visit" aria-pressed="false">نوبت مراجعه</button>
+            <button type="button" data-sample="office" aria-pressed="false">اطلاعیهٔ اداری</button>
+          </div>
+          <div class="scene" id="scene">
+            <div class="glass-panel paper">
+              <div class="mini-title"><span class="mini-icon paper-icon" aria-hidden="true"></span> متن اطلاعیه</div>
+              <div id="sample-lines" aria-live="polite"></div>
+            </div>
+            <div class="flow-beam" aria-hidden="true"><i></i></div>
+            <div class="glass-panel result">
+              <div class="mini-title"><span class="mini-icon check-icon" aria-hidden="true">✓</span> کارت نتیجه</div>
+              <div id="sample-fields" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="exhibit-bottom">
+            <p id="demo-hint" role="status">یک ردیف از کارت را بزن تا جملهٔ منبع روشن شود.</p>
+            <a href="app/?sample=school" id="open-sample">باز کردن همین نمونه</a>
+          </div>
+          <noscript><p>برای دیدن نمایش تعاملی، جاوااسکریپت را فعال کن.</p></noscript>
         </section>
-        <p class="privacy">پردازش عکس و متن در همین مرورگر انجام می‌شود.</p>
       </section>
 
-      <section class="panel output" aria-labelledby="result-title">
-        <div class="panel-header"><h2 id="result-title">کارت کارِ بعدی</h2><button type="button" class="subtle" id="copy" hidden>کپی کارت</button></div>
-        <div id="empty" class="empty">
-          <span aria-hidden="true">✓</span>
-          <p>برای دیدن کارت، متنی وارد کن یا یکی از نمونه‌ها را انتخاب کن.</p>
+      <section class="section" id="how" aria-labelledby="how-title">
+        <div class="section-header">
+          <h2 id="how-title">از کجا بفهمم چه کار دارم؟</h2>
+          <p>برای پیام مدرسه، نوبت مراجعه یا فرم‌های اداری، این سه کار کافی است.</p>
         </div>
-        <div id="result" hidden>
-          <div class="task">
-            <span>اقدام</span>
-            <p id="action"></p>
-            <button type="button" class="evidence-button" id="action-source" hidden>نمایش در متن</button>
+        <ol class="steps">
+          <li>
+            <span class="step-icon photo-icon" aria-hidden="true"><i></i></span>
+            <h3>متن یا عکس را وارد کن</h3>
+            <p>پیام را بچسبان یا عکس اطلاعیه را انتخاب کن. مرورگر متن عکس را می‌خواند و نشان می‌دهد.</p>
+          </li>
+          <li>
+            <span class="step-icon trace-icon" aria-hidden="true"><i></i></span>
+            <h3>نتیجه را با متن تطبیق بده</h3>
+            <p>اقدام، وقت و مدارک کنار هم می‌آیند. روی هر مورد بزن تا جملهٔ منبعش را ببینی.</p>
+          </li>
+          <li>
+            <span class="step-icon calendar-icon" aria-hidden="true"><i></i></span>
+            <h3>یادآور را در تقویم بگذار</h3>
+            <p>تاریخ را تأیید کن و فایل تقویم بگیر. اگر سال لازم باشد، خودت آن را وارد می‌کنی.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section benchmark" id="results" aria-labelledby="results-title">
+        <div class="benchmark-copy">
+          <h2 id="results-title">در آزمون چه دیدیم؟</h2>
+          <p>روی ۵۰۰ متن ساختگی در ۱۰ خانوادهٔ قالب سنجیدیم که روش‌ها تاریخ و مهلت را درست تشخیص می‌دهند یا در جای مناسب پاسخ را خالی می‌گذارند.</p>
+          <p class="fine">این اعداد مربوط به استخراج از متن‌اند. سنجش دقت خواندن عکس‌های واقعی هنوز انجام نشده است.</p>
+          <a href="https://github.com/mrzroot/kare-badi/blob/main/benchmark/results.json">مشاهدهٔ داده‌های آزمون</a>
+        </div>
+        <div class="chart" role="group" aria-label="تعداد پاسخ مورد انتظار برای تاریخ، از ۵۰۰ متن ساختگی">
+          <div class="bar-row">
+            <div><span>کارِ بعدی</span><strong>۵۰۰ از ۵۰۰</strong></div>
+            <div class="bar-track"><span class="bar full"></span></div>
           </div>
-          <div class="fields">
-            <div><h3 id="date-label">مهلت یا نوبت</h3><p id="due"></p><button type="button" class="evidence-button" id="date-source" hidden>نمایش در متن</button></div>
-            <div><h3>مدارک و وسایل</h3><p id="supplies"></p><button type="button" class="evidence-button" id="supplies-source" hidden>نمایش در متن</button></div>
-            <div><h3>محل مراجعه</h3><p id="location"></p><button type="button" class="evidence-button" id="location-source" hidden>نمایش در متن</button></div>
+          <div class="bar-row">
+            <div><span>انتخاب اولین تاریخ</span><strong>۳۵۰ از ۵۰۰</strong></div>
+            <div class="bar-track"><span class="bar baseline"></span></div>
           </div>
-          <div id="date-choice" hidden>
-            <label for="choose-date">تاریخ درست را از روی منبع انتخاب کن</label>
-            <select id="choose-date"></select>
-          </div>
-          <div class="calendar" id="calendar" hidden>
-            <div id="year-choice" hidden><label for="year">سال شمسی را تأیید کن</label><input id="year" inputmode="numeric" maxlength="4" placeholder="مثلاً ۱۴۰۵"></div>
-            <label class="check"><input type="checkbox" id="day-alert" checked> یادآوری یک روز قبل</label>
-            <button type="button" class="primary" id="calendar-button">گرفتن فایل تقویم</button>
-          </div>
+          <span class="chart-caption">تطبیق خروجی تاریخ با پاسخ مورد انتظار</span>
         </div>
       </section>
+
+      <section class="section" id="questions" aria-labelledby="questions-title">
+        <div class="section-header"><h2 id="questions-title">پرسش‌های رایج</h2></div>
+        <div class="questions">
+          <details>
+            <summary>عکس و متن کجا پردازش می‌شوند؟</summary>
+            <p>در همان مرورگر. برای خواندن عکس، مرورگر ابتدا کتابخانه و دادهٔ زبان را دانلود می‌کند و بعد عکس را روی دستگاه می‌خواند.</p>
+          </details>
+          <details>
+            <summary>اگر چند تاریخ در پیام باشد چه می‌شود؟</summary>
+            <p>تاریخ‌های مرتبط را می‌بینی و می‌توانی جملهٔ هرکدام را بررسی کنی. برای ساخت فایل تقویم، تاریخ مربوط به کار خودت را از بین آن‌ها انتخاب کن.</p>
+          </details>
+          <details>
+            <summary>فایل یادآور را کجا باز کنم؟</summary>
+            <p>فایل <bdi>.ics</bdi> را در برنامهٔ تقویم دستگاهت وارد کن. هنگام ساخت فایل می‌توانی یادآوری یک روز قبل را هم فعال کنی.</p>
+          </details>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <a href="https://mrzroot.github.io/" class="studio" aria-label="پورتفولیوی محمدرضا زارع" dir="ltr"><span>MRZ</span></a>
+        <div>
+          <a href="app/">باز کردن ابزار</a>
+          <a href="https://github.com/mrzroot/kare-badi">کد پروژه</a>
+        </div>
+      </footer>
     </div>
   </main>
 </body>

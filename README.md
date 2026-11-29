@@ -2,7 +2,7 @@
 
 یک ابزار فارسی، راست‌چین و بدون حساب کاربری برای پیدا کردن اقدام، مهلت شمسی، مدارک و محل مراجعه در پیامک و اطلاعیه.
 
-[دموی وب](https://mrzroot.github.io/kare-badi/) · [نوت‌بوک بازتولید آزمون](Kare-Badi-Benchmark.ipynb) · [خروجی آزمون](benchmark/results.json)
+[معرفی تعاملی](https://mrzroot.github.io/kare-badi/) · [ابزار](https://mrzroot.github.io/kare-badi/app/) · [نوت‌بوک بازتولید آزمون](Kare-Badi-Benchmark.ipynb) · [خروجی آزمون](benchmark/results.json)
 
 ## استفاده
 
