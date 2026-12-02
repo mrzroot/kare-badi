@@ -83,7 +83,10 @@ function parseNotice(input) {
     if (!supplies && suppliesCue.test(text) && text.replace(suppliesCue, '').trim()) {
       supplies = { value: source, source, line: i };
     }
-    if (!location && placeCue.test(text)) location = { value: source, source, line: i };
+    if (!location && placeCue.test(text)) {
+      const address = source.slice(source.search(/[:：]/u) + 1).trim();
+      if (address) location = { value: source, address, source, line: i };
+    }
 
     const dates = findDates(text);
     for (const date of dates) {
@@ -142,11 +145,11 @@ function parseNotice(input) {
   };
 }
 
-function makeCalendar(date, headline, notes, alert = 'none', { allowWeekdayMismatch = false } = {}) {
+function makeCalendar(date, headline, notes, alert = 'none', { allowWeekdayMismatch = false, location = '' } = {}) {
   const iso = toGregorian(date);
   if (!iso) throw new Error('Complete Jalali date required');
   if (weekdayCheck(date).mismatch && !allowWeekdayMismatch) throw new Error('Weekday mismatch requires confirmation');
-  const escape = value => String(value).replace(/\\/gu, '\\\\').replace(/[,;]/gu, '\\$&').replace(/\r?\n/gu, '\\n');
+  const escape = value => String(value).replace(/\\/gu, '\\\\').replace(/[,;]/gu, '\\$&').replace(/\r\n|\r|\n/gu, '\\n');
   const compact = iso.replace(/-/gu, '');
   const timestamp = new Date().toISOString().replace(/[-:]|\.\d{3}/gu, '');
   const utcTime = time => {
@@ -158,11 +161,12 @@ function makeCalendar(date, headline, notes, alert = 'none', { allowWeekdayMisma
   };
   const start = date.time ? 'DTSTART:' + utcTime(date.time) : 'DTSTART;VALUE=DATE:' + compact;
   const end = date.endTime ? ['DTEND:' + utcTime(date.endTime)] : [];
+  const venue = typeof location === 'string' && location.trim() ? ['LOCATION:' + escape(location.trim())] : [];
   const alarm = alert === 'day' ? ['BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', 'DESCRIPTION:' + escape(headline), 'END:VALARM'] : [];
   const properties = [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kare Badi//Persian Notice//FA', 'CALSCALE:GREGORIAN',
     'BEGIN:VEVENT', 'UID:' + timestamp + '-' + Math.random().toString(36).slice(2) + '@kare-badi.local', 'DTSTAMP:' + timestamp,
-    start, ...end, 'SUMMARY:' + escape(headline), 'DESCRIPTION:' + escape(notes), ...alarm, 'END:VEVENT', 'END:VCALENDAR'
+    start, ...end, 'SUMMARY:' + escape(headline), 'DESCRIPTION:' + escape(notes), ...venue, ...alarm, 'END:VEVENT', 'END:VCALENDAR'
   ];
   const encoder = new TextEncoder();
   return properties.map(property => {

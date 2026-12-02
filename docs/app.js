@@ -274,7 +274,7 @@
       return;
     }
     const title = lastResult.action?.value || 'کار بعدی';
-    const calendar = makeCalendar(date, title, cardText(), get('day-alert').checked ? 'day' : 'none', { allowWeekdayMismatch });
+    const calendar = makeCalendar(date, title, cardText(), get('day-alert').checked ? 'day' : 'none', { allowWeekdayMismatch, location: lastResult.location?.address });
     const anchor = document.createElement('a');
     const url = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
     anchor.href = url;

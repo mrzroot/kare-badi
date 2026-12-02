@@ -64,6 +64,7 @@ test('reads labelled Persian notice date/location and emits verified Iran-local 
   assert.deepEqual(result.date.time, [11, 30]);
   assert.deepEqual(result.date.endTime, [14, 0]);
   assert.equal(result.location.value, 'مکان: تالار نمونه');
+  assert.equal(result.location.address, 'تالار نمونه');
   const file = makeCalendar(result.date, 'رویداد آزمایشی', '');
   assert.match(file, /DTSTART:20261201T080000Z/);
   assert.match(file, /DTEND:20261201T103000Z/);
@@ -73,4 +74,16 @@ test('reads labelled Persian notice date/location and emits verified Iran-local 
 test('preserves date/status/action in all 500 established synthetic cases', () => {
   const report = evaluate(require('../docs/core.js'));
   assert.deepEqual([report.exactDates, report.exactStatus, report.exactActions, report.unsafeDateClaims], [500, 500, 500, 0]);
+});
+
+test('exports structured and escaped location without the field label', () => {
+  const result = parseNotice('زمان: ۱۰ آذر ۱۴۰۵\nمکان برگزاری： تالار نمونه, طبقهٔ ۲; درِ جنوبی');
+  assert.equal(result.location.value, 'مکان برگزاری： تالار نمونه, طبقهٔ ۲; درِ جنوبی');
+  assert.equal(result.location.address, 'تالار نمونه, طبقهٔ ۲; درِ جنوبی');
+  const file = makeCalendar(result.date, 'نمونه', '', 'none', { location: result.location.address });
+  const unfolded = file.replace(/\r\n /gu, '');
+  assert.ok(unfolded.includes('LOCATION:تالار نمونه\\, طبقهٔ ۲\\; درِ جنوبی\r\n'));
+  assert.ok(!file.includes('LOCATION:مکان'));
+  assert.doesNotMatch(makeCalendar(result.date, 'نمونه', ''), /(?:^|\r\n)LOCATION:/);
+  assert.doesNotMatch(makeCalendar(result.date, 'نمونه', '', 'none', { location: '   ' }), /(?:^|\r\n)LOCATION:/);
 });
