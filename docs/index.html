@@ -4,37 +4,63 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="کارِ بعدی اقدام، مهلت شمسی و مدارک را از پیام فارسی پیدا می‌کند و جملهٔ منبع را کنار نتیجه نشان می‌دهد.">
-  <meta name="theme-color" content="#edf5ee">
+  <meta name="color-scheme" content="light dark">
   <meta property="og:type" content="website">
   <meta property="og:title" content="کارِ بعدی | از پیام تا یادآور">
   <meta property="og:description" content="از یک پیام فارسی، اقدام، مهلت، مدارک و یک یادآور تقویم بساز.">
   <meta property="og:url" content="https://mrzroot.github.io/kare-badi/">
   <link rel="canonical" href="https://mrzroot.github.io/kare-badi/">
-  <link rel="preload" href="https://mrzroot.github.io/assets/fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="intro.css">
+  <link rel="preload" href="fonts/Vazirmatn-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const query = new URLSearchParams(location.search).get('lang');
+      let savedLanguage, savedTheme, oldTheme;
+      try {
+        savedLanguage = localStorage.getItem('mrz-lang');
+        savedTheme = localStorage.getItem('mrz-theme');
+        oldTheme = localStorage.getItem('kare-badi-intro-theme');
+      } catch {}
+      const browserLanguages = (navigator.languages || [navigator.language])
+        .map(value => value?.split('-')[0]);
+      const language = [query, savedLanguage, ...browserLanguages]
+        .find(value => value === 'fa' || value === 'en') || 'fa';
+      root.lang = language;
+      root.dir = language === 'fa' ? 'rtl' : 'ltr';
+      root.dataset.theme = [savedTheme, oldTheme].find(value => ['light', 'dark', 'system'].includes(value)) || 'system';
+    })();
+  </script>
+  <link rel="stylesheet" href="intro.css?v=5">
   <title>کارِ بعدی | از پیام تا یادآور</title>
   <script src="core.js?v=4" defer></script>
-  <script src="samples.js" defer></script>
-  <script src="intro.js" defer></script>
-  <script defer src="motion.js"></script>
+  <script src="samples.js?v=5" defer></script>
+  <script src="intro.js?v=5" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">رفتن به محتوا</a>
+  <a class="skip" href="#main" data-text="skip">رفتن به محتوا</a>
   <header class="rail">
-    <a class="brand" href="#main" aria-label="کارِ بعدی، ابتدای صفحه">
+    <a class="brand" href="#main">
       <span class="brand-mark" aria-hidden="true"><i></i></span>
-      <span>کارِ بعدی</span>
+      <span data-text="brand">کارِ بعدی</span>
     </a>
-    <nav aria-label="بخش‌های معرفی" class="rail-nav">
-      <a href="#demo" aria-current="location">نمایش</a>
-      <a href="#how">روش کار</a>
-      <a href="#results">نتیجهٔ آزمون</a>
-      <a href="#questions">پرسش‌ها</a>
+    <nav class="rail-nav" aria-label="بخش‌های معرفی" data-label="navigation">
+      <a href="#demo" aria-current="location" data-text="navDemo">نمایش</a>
+      <a href="#how" data-text="navHow">روش کار</a>
+      <a href="#results" data-text="navResults">نتیجهٔ آزمون</a>
+      <a href="#questions" data-text="navQuestions">پرسش‌ها</a>
     </nav>
     <div class="rail-foot">
-      <a href="https://github.com/mrzroot/kare-badi" lang="en" dir="ltr">GitHub</a>
-      <a href="https://mrzroot.github.io/#work">پورتفولیو</a>
-      <button class="theme" type="button" id="theme" aria-label="تغییر پوسته" hidden><span id="theme-label">پوستهٔ تیره</span></button>
+      <label data-text="language" for="language">زبان</label>
+      <select id="language">
+        <option value="fa" lang="fa">فارسی</option>
+        <option value="en" lang="en">English</option>
+      </select>
+      <label data-text="theme" for="theme">پوسته</label>
+      <select id="theme">
+        <option value="system" data-text="system">سیستم</option>
+        <option value="light" data-text="light">روشن</option>
+        <option value="dark" data-text="dark">تیره</option>
+      </select>
     </div>
   </header>
 
@@ -42,43 +68,48 @@
     <div class="page">
       <section class="hero" id="demo" aria-labelledby="title">
         <div class="intro">
-          <h1 id="title">پیام را بخوان.<br><em>قدم بعدی را بردار.</em></h1>
-          <p>از یک پیامک یا اطلاعیه بفهم چه کاری داری، تا کی وقت داری و چه چیزهایی باید همراهت باشد. با یک لمس، جمله‌ای را که نتیجه از آن آمده ببین.</p>
+          <h1 id="title"><span data-text="headlineFirst">پیام را بخوان.</span><br><em data-text="headlineSecond">قدم بعدی را بردار.</em></h1>
+          <p data-text="intro">کارِ بعدی از اطلاعیهٔ فارسی، اقدام، مهلت و مدارک را پیدا می‌کند و برای هر نتیجه، جملهٔ منبع را نشان می‌دهد.</p>
           <div class="actions">
-            <a class="button primary" href="app/">باز کردن ابزار</a>
-            <a class="button" href="#preview">امتحان نمونه</a>
+            <a class="button primary" href="app/" data-text="openApp">باز کردن ابزار</a>
+            <a class="button" href="#preview" data-text="trySample">امتحان نمونه</a>
           </div>
-          <ul class="reassurance" aria-label="ویژگی‌های استفاده">
-            <li>تقویم شمسی</li>
-            <li>بدون ثبت‌نام</li>
-            <li>پردازش در مرورگر</li>
+          <ul class="reassurance" aria-label="ویژگی‌های استفاده" data-label="features">
+            <li data-text="jalali">تقویم شمسی</li>
+            <li data-text="noAccount">بدون حساب</li>
+            <li data-text="local">پردازش در مرورگر</li>
           </ul>
         </div>
 
-        <section class="exhibit" id="preview" aria-label="نمایش تعاملی کارِ بعدی">
+        <section class="exhibit" id="preview" aria-labelledby="desk-title">
           <div class="exhibit-header">
-            <h2>از اطلاعیه تا یادآور</h2>
-            <span class="sample-label"><i aria-hidden="true"></i> نمونهٔ ساختگی</span>
+            <h2 id="desk-title" data-text="deskTitle">پیشخوان اطلاعیه</h2>
+            <span class="sample-label" data-text="fictional">پیام‌های ساختگی</span>
           </div>
-          <div class="sample-buttons" role="group" aria-label="انتخاب اطلاعیهٔ نمونه">
-            <button type="button" data-sample="school" aria-pressed="true">مدرسه</button>
-            <button type="button" data-sample="visit" aria-pressed="false">نوبت مراجعه</button>
-            <button type="button" data-sample="office" aria-pressed="false">اطلاعیهٔ اداری</button>
+          <div class="sample-buttons" role="group" aria-label="انتخاب اطلاعیهٔ نمونه" data-label="pickSample">
+            <button type="button" data-sample="school" data-text="school" aria-pressed="true">مدرسه</button>
+            <button type="button" data-sample="visit" data-text="visit" aria-pressed="false">نوبت مراجعه</button>
+            <button type="button" data-sample="office" data-text="office" aria-pressed="false">مهلت بدون سال</button>
+            <button type="button" data-sample="multiple" data-text="multiple" aria-pressed="false">دو تاریخ</button>
           </div>
           <div class="scene" id="scene">
-            <div class="glass-panel paper">
-              <div class="mini-title"><span class="mini-icon paper-icon" aria-hidden="true"></span> متن اطلاعیه</div>
-              <div id="sample-lines" aria-live="polite"></div>
-            </div>
-            <div class="flow-beam" aria-hidden="true"><i></i></div>
-            <div class="glass-panel result">
-              <div class="mini-title"><span class="mini-icon check-icon" aria-hidden="true">✓</span> کارت نتیجه</div>
-              <div id="sample-fields" aria-live="polite"></div>
-            </div>
+            <section class="paper" aria-labelledby="source-title">
+              <h3 id="source-title" data-text="sourceTitle">متن اطلاعیه</h3>
+              <ol id="sample-lines" lang="fa" dir="rtl"></ol>
+            </section>
+            <section class="result" aria-labelledby="task-title">
+              <h3 id="task-title" data-text="taskTitle">کارت کار بعدی</h3>
+              <div id="sample-fields"></div>
+            </section>
           </div>
-          <div class="exhibit-bottom">
-            <p id="demo-hint" role="status">یک ردیف از کارت را بزن تا جملهٔ منبع روشن شود.</p>
-            <a href="app/?sample=school" id="open-sample">باز کردن همین نمونه</a>
+          <p id="demo-hint" class="demo-hint" role="status" data-text="hint">یک ردیف از کارت را انتخاب کن تا خط منبع آن مشخص شود.</p>
+          <div class="calendar-state" id="calendar-state" aria-labelledby="calendar-title">
+            <span class="calendar-stamp calendar-icon" aria-hidden="true"><i></i></span>
+            <div>
+              <h3 id="calendar-title" data-text="calendarTitle">پیش از ساخت یادآور</h3>
+              <p id="calendar-message"></p>
+            </div>
+            <a href="app/?sample=school" id="open-sample" data-text="openSample">باز کردن همین نمونه</a>
           </div>
           <noscript><p>برای دیدن نمایش تعاملی، جاوااسکریپت را فعال کن.</p></noscript>
         </section>
@@ -86,71 +117,75 @@
 
       <section class="section" id="how" aria-labelledby="how-title">
         <div class="section-header">
-          <h2 id="how-title">از کجا بفهمم چه کار دارم؟</h2>
-          <p>برای پیام مدرسه، نوبت مراجعه یا فرم‌های اداری، این سه کار کافی است.</p>
+          <h2 id="how-title" data-text="howTitle">از اطلاعیه تا یادآور</h2>
+          <p data-text="howLead">برای پیام مدرسه، نوبت مراجعه یا فرم اداری، این سه قدم را بردار.</p>
         </div>
         <ol class="steps">
           <li>
             <span class="step-icon photo-icon" aria-hidden="true"><i></i></span>
-            <h3>متن یا عکس را وارد کن</h3>
-            <p>پیام را بچسبان یا عکس اطلاعیه را انتخاب کن. مرورگر متن عکس را می‌خواند و نشان می‌دهد.</p>
+            <h3 data-text="stepInput">متن یا عکس را وارد کن</h3>
+            <p data-text="stepInputBody">پیام را بچسبان یا عکس اطلاعیه را انتخاب کن. مرورگر متن عکس را می‌خواند و نشان می‌دهد.</p>
           </li>
           <li>
             <span class="step-icon trace-icon" aria-hidden="true"><i></i></span>
-            <h3>نتیجه را با متن تطبیق بده</h3>
-            <p>اقدام، وقت و مدارک کنار هم می‌آیند. روی هر مورد بزن تا جملهٔ منبعش را ببینی.</p>
+            <h3 data-text="stepVerify">نتیجه را با متن تطبیق بده</h3>
+            <p data-text="stepVerifyBody">روی اقدام، تاریخ، مدارک یا محل بزن تا جمله‌ای را که نتیجه از آن آمده ببینی.</p>
           </li>
           <li>
             <span class="step-icon calendar-icon" aria-hidden="true"><i></i></span>
-            <h3>یادآور را در تقویم بگذار</h3>
-            <p>تاریخ را تأیید کن و فایل تقویم بگیر. اگر سال لازم باشد، خودت آن را وارد می‌کنی.</p>
+            <h3 data-text="stepExport">یادآور را در تقویم بگذار</h3>
+            <p data-text="stepExportBody">تاریخ را بررسی کن و فایل تقویم بگیر. اگر چند تاریخ هست، تاریخ مربوط به کارت را خودت انتخاب کن.</p>
           </li>
         </ol>
       </section>
 
       <section class="section benchmark" id="results" aria-labelledby="results-title">
         <div class="benchmark-copy">
-          <h2 id="results-title">در آزمون چه دیدیم؟</h2>
-          <p>روی ۵۰۰ متن ساختگی در ۱۰ خانوادهٔ قالب سنجیدیم که روش‌ها تاریخ و مهلت را درست تشخیص می‌دهند یا در جای مناسب پاسخ را خالی می‌گذارند.</p>
-          <p class="fine">این اعداد مربوط به استخراج از متن‌اند. سنجش دقت خواندن عکس‌های واقعی هنوز انجام نشده است.</p>
-          <a href="https://github.com/mrzroot/kare-badi/blob/main/benchmark/results.json">مشاهدهٔ داده‌های آزمون</a>
+          <h2 id="results-title" data-text="resultTitle">در آزمون چه دیدیم؟</h2>
+          <p data-text="resultBody">۵۰۰ متن ساختگی در ۱۰ قالب، از مهلت بدون سال تا اطلاعیه‌هایی با چند تاریخ. آزمون بررسی کرد که خروجی تاریخ با پاسخ مورد انتظار تطبیق دارد یا در صورت نیاز خالی می‌ماند.</p>
+          <p class="fine" data-text="benchmarkLimit">این آزمون مربوط به استخراج از متن است. دقت خواندن عکس‌های واقعی هنوز سنجیده نشده است.</p>
+          <a href="https://github.com/mrzroot/kare-badi/blob/main/benchmark/results.json" data-text="benchmarkLink">مشاهدهٔ داده‌های آزمون</a>
         </div>
-        <div class="chart" role="group" aria-label="تعداد پاسخ مورد انتظار برای تاریخ، از ۵۰۰ متن ساختگی">
+        <div class="chart" role="group" aria-label="تطبیق خروجی تاریخ در ۵۰۰ متن ساختگی" data-label="chartLabel">
           <div class="bar-row">
-            <div><span>کارِ بعدی</span><strong>۵۰۰ از ۵۰۰</strong></div>
-            <div class="bar-track"><span class="bar full"></span></div>
+            <div><span data-text="brand">کارِ بعدی</span><strong data-text="scoreFull">۵۰۰ از ۵۰۰</strong></div>
+            <div class="bar-track" aria-hidden="true"><span class="bar full"></span></div>
           </div>
           <div class="bar-row">
-            <div><span>انتخاب اولین تاریخ</span><strong>۳۵۰ از ۵۰۰</strong></div>
-            <div class="bar-track"><span class="bar baseline"></span></div>
+            <div><span data-text="baseline">انتخاب اولین تاریخ</span><strong data-text="scoreBaseline">۳۵۰ از ۵۰۰</strong></div>
+            <div class="bar-track" aria-hidden="true"><span class="bar baseline"></span></div>
           </div>
-          <span class="chart-caption">تطبیق خروجی تاریخ با پاسخ مورد انتظار</span>
+          <span class="chart-caption" data-text="chartCaption">تطبیق خروجی تاریخ با پاسخ مورد انتظار</span>
         </div>
       </section>
 
       <section class="section" id="questions" aria-labelledby="questions-title">
-        <div class="section-header"><h2 id="questions-title">پرسش‌های رایج</h2></div>
+        <div class="section-header"><h2 id="questions-title" data-text="questions">پرسش‌های رایج</h2></div>
         <div class="questions">
           <details>
-            <summary>عکس و متن کجا پردازش می‌شوند؟</summary>
-            <p>در همان مرورگر. برای خواندن عکس، مرورگر ابتدا کتابخانه و دادهٔ زبان را دانلود می‌کند و بعد عکس را روی دستگاه می‌خواند.</p>
+            <summary data-text="privacyQuestion">عکس و متن کجا پردازش می‌شوند؟</summary>
+            <p data-text="privacyAnswer">در همان مرورگر. برای خواندن عکس، مرورگر ابتدا کتابخانه و دادهٔ زبان را دانلود می‌کند و بعد عکس را روی دستگاه می‌خواند.</p>
           </details>
           <details>
-            <summary>اگر چند تاریخ در پیام باشد چه می‌شود؟</summary>
-            <p>تاریخ‌های مرتبط را می‌بینی و می‌توانی جملهٔ هرکدام را بررسی کنی. برای ساخت فایل تقویم، تاریخ مربوط به کار خودت را از بین آن‌ها انتخاب کن.</p>
+            <summary data-text="datesQuestion">اگر چند تاریخ در پیام باشد چه می‌شود؟</summary>
+            <p data-text="datesAnswer">تاریخ‌های مرتبط و جملهٔ هرکدام را ببین. یک تاریخ را پس از تطبیق با اصل پیام برای فایل تقویم انتخاب کن.</p>
           </details>
           <details>
-            <summary>فایل یادآور را کجا باز کنم؟</summary>
-            <p>فایل <bdi>.ics</bdi> را در برنامهٔ تقویم دستگاهت وارد کن. هنگام ساخت فایل می‌توانی یادآوری یک روز قبل را هم فعال کنی.</p>
+            <summary data-text="yearQuestion">اگر سال در پیام نیامده باشد چه می‌شود؟</summary>
+            <p data-text="yearAnswer">روز و ماه را می‌بینی. هنگام ساخت فایل تقویم، سال شمسی را از روی پیام یا فرستنده بررسی و خودت وارد کن.</p>
+          </details>
+          <details>
+            <summary data-text="formatQuestion">فایل یادآور را کجا باز کنم؟</summary>
+            <p data-text="formatAnswer">فایل ‎.ics را در برنامهٔ تقویم دستگاهت وارد کن. هنگام ساخت فایل، می‌توانی یادآوری یک روز قبل را هم فعال کنی.</p>
           </details>
         </div>
       </section>
 
       <footer class="footer">
-        <a href="https://mrzroot.github.io/" class="studio" aria-label="پورتفولیوی محمدرضا زارع" dir="ltr"><span>MRZ</span></a>
+        <a href="https://mrzroot.github.io/" class="studio" dir="ltr">MRZ <span data-text="portfolio">پورتفولیو</span></a>
         <div>
-          <a href="app/">باز کردن ابزار</a>
-          <a href="https://github.com/mrzroot/kare-badi">کد پروژه</a>
+          <a href="app/" data-text="openApp">باز کردن ابزار</a>
+          <a href="https://github.com/mrzroot/kare-badi" data-text="code">کد پروژه</a>
         </div>
       </footer>
     </div>
