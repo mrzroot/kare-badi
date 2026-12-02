@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const { months, normalize, persianDigits, parseNotice, toGregorian, makeCalendar } = KareBadi;
+  const { months, normalize, persianDigits, parseNotice, toGregorian, weekdayCheck, makeCalendar } = KareBadi;
   const get = id => document.getElementById(id);
   const notice = get('notice');
   const status = get('status');
@@ -18,8 +18,9 @@
   function dateLabel(date) {
     if (!date) return '';
     const printable = [date.day, months[date.month - 1], date.year].filter(Boolean).join(' ');
-    const time = date.time ? '، ساعت ' + date.time.map(x => String(x).padStart(2, '0')).join(':') : '';
-    return persianDigits(printable + time);
+    const formatTime = time => time.map(x => String(x).padStart(2, '0')).join(':');
+    const time = date.time ? '، ساعت ' + formatTime(date.time) : '';
+    return persianDigits(printable + time + (date.endTime ? ' تا ' + formatTime(date.endTime) : ''));
   }
 
   function imageEvidence(source) {
@@ -39,14 +40,17 @@
   function showEvidence(record) {
     const wrapper = get('evidence-lines');
     wrapper.replaceChildren();
+    const related = new Set((record.evidence || [record]).map(item => item.line));
     for (const [index, line] of lastResult.lines.entries()) {
       const paragraph = document.createElement('p');
       paragraph.textContent = line;
-      if (index === record.line) paragraph.className = 'marked';
+      if (related.has(index)) paragraph.className = 'marked';
       wrapper.append(paragraph);
     }
     get('evidence').hidden = false;
-    imageEvidence(record.source);
+    const conflict = weekdayCheck(selectedDate())?.mismatch && record.evidence
+      ? record.evidence.find(item => weekdayCheck({ ...selectedDate(), evidence: [item] }).mismatch) : null;
+    imageEvidence(conflict?.source || record.source);
   }
 
   function field(id, record, value = record?.value || 'ذکر نشده') {
@@ -56,13 +60,38 @@
     button.onclick = record ? () => showEvidence(record) : null;
   }
 
+  function selectedDate() {
+    if (!currentDate) return null;
+    const value = normalize(get('year').value);
+    const year = currentDate.year || (/^1[2345]\d{2}$/u.test(value) ? Number(value) : null);
+    return { ...currentDate, year };
+  }
+
+  function refreshCalendar(resetConfirmation = false) {
+    const date = selectedDate();
+    const check = weekdayCheck(date);
+    const confirmation = get('confirm-weekday');
+    if (resetConfirmation) confirmation.checked = false;
+    const conflict = !!check?.mismatch;
+    get('weekday-choice').hidden = !conflict;
+    get('weekday-warning').textContent = conflict
+      ? 'روزِ نوشته‌شده در اطلاعیه «' + check.stated.join('»، «') + '» است، ولی تاریخ عددی با «' + check.expected + '» برابر است. متن اصلی را بررسی کن.'
+      : '';
+    get('calendar-button').disabled = conflict && !confirmation.checked;
+    if (date) {
+      get('due').textContent = dateLabel(date) + (date.year ? '' : ' · سال ذکر نشده');
+      get('date-source').onclick = () => showEvidence(date);
+    }
+  }
+
   function renderDate(date) {
     currentDate = date;
     get('year').value = '';
-    get('date-label').textContent = date?.kind === 'appointment' ? 'زمان نوبت' : 'مهلت یا نوبت';
+    get('date-label').textContent = date?.kind === 'appointment' ? 'زمان رویداد یا نوبت' : 'مهلت یا نوبت';
     field('date', date, date ? dateLabel(date) + (date.year ? '' : ' · سال ذکر نشده') : 'ذکر نشده');
     get('calendar').hidden = !date;
     get('year-choice').hidden = !date || !!date.year;
+    refreshCalendar(true);
   }
 
   function analyze() {
@@ -96,7 +125,7 @@
 
   function clearResult() {
     lastResult = null;
-    currentDate = null;
+    renderDate(null);
     get('empty').hidden = false;
     get('result').hidden = true;
     get('copy').hidden = true;
@@ -227,17 +256,25 @@
     }
   });
 
+  get('year').addEventListener('input', () => refreshCalendar(true));
+  get('confirm-weekday').addEventListener('change', () => refreshCalendar());
+
   get('calendar-button').addEventListener('click', () => {
     if (!currentDate) return;
-    const userYear = normalize(get('year').value);
-    const date = { ...currentDate, year: currentDate.year || (/^1[2345]\d{2}$/u.test(userYear) ? Number(userYear) : null) };
+    const date = selectedDate();
     if (!toGregorian(date)) {
       status.textContent = 'یک سال شمسی معتبر برای این تاریخ وارد کن.';
       get('year').focus();
       return;
     }
+    const allowWeekdayMismatch = get('confirm-weekday').checked;
+    if (weekdayCheck(date).mismatch && !allowWeekdayMismatch) {
+      refreshCalendar();
+      status.textContent = 'پیش از گرفتن فایل، تاریخ عددی را تأیید کن یا متن را اصلاح کن.';
+      return;
+    }
     const title = lastResult.action?.value || 'کار بعدی';
-    const calendar = makeCalendar(date, title, cardText(), get('day-alert').checked ? 'day' : 'none');
+    const calendar = makeCalendar(date, title, cardText(), get('day-alert').checked ? 'day' : 'none', { allowWeekdayMismatch });
     const anchor = document.createElement('a');
     const url = URL.createObjectURL(new Blob([calendar], { type: 'text/calendar;charset=utf-8' }));
     anchor.href = url;

@@ -79,6 +79,10 @@
           </div>
           <div class="calendar" id="calendar" hidden>
             <div id="year-choice" hidden><label for="year">سال شمسی را تأیید کن</label><input id="year" inputmode="numeric" maxlength="4" placeholder="مثلاً ۱۴۰۵"></div>
+            <div id="weekday-choice" hidden>
+              <p id="weekday-warning" role="status"></p>
+              <label class="check"><input type="checkbox" id="confirm-weekday" aria-describedby="weekday-warning"> متن را بررسی کردم؛ تاریخ عددی را برای تقویم تأیید می‌کنم</label>
+            </div>
             <label class="check"><input type="checkbox" id="day-alert" checked> یادآوری یک روز قبل</label>
             <button type="button" class="primary" id="calendar-button">گرفتن فایل تقویم</button>
           </div>
