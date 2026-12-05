@@ -1,3 +1,5 @@
+<p align="center"><a href="https://mrzroot.github.io/kare-badi/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="Kare Badi (کارِ بعدی): Persian notice to reminder" width="100%"></picture></a></p>
+
 # کارِ بعدی · Kare Badi
 
 یک ابزار فارسی، راست‌چین و بدون حساب کاربری برای پیدا کردن اقدام، مهلت شمسی، مدارک و محل مراجعه در پیامک و اطلاعیه.
